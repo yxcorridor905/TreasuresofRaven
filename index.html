@@ -300,7 +300,24 @@
             margin-bottom: 12px;
             letter-spacing: 0;
         }
+/* ✅修复：让百分比高度在手机上有“参照物” */
+html, body {
+  height: 100%;
+}
 
+/* ✅修复：手机端给 phone-screen 一个明确 height（不要只用 min-height） */
+@media (max-width: 767px) {
+  #phone-screen {
+    height: 100vh;      /* 关键 */
+    min-height: 100vh;  /* 你原本就有，保留也行 */
+  }
+
+  #app {
+    height: 100%;
+    min-height: 100vh;
+    position: relative; /* 让绝对定位的 page 有参照 */
+  }
+}
         /* 情绪选择 */
         .emotion-selector {
             margin-bottom: 28px;
