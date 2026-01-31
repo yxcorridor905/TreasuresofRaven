@@ -256,6 +256,12 @@
             justify-content: center;
             background: transparent;
             border-radius: 50%;
+            animation: rotate-slow-icon 20s linear infinite; /* 缓慢旋转 */
+        }
+
+        @keyframes rotate-slow-icon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .page-icon svg {
@@ -280,6 +286,7 @@
             margin-bottom: 12px;
             letter-spacing: 6px;
             color: #3D2F2F;
+            /* 删除浮动动效 */
         }
 
         .page-subtitle {
@@ -300,24 +307,7 @@
             margin-bottom: 12px;
             letter-spacing: 0;
         }
-/* ✅修复：让百分比高度在手机上有“参照物” */
-html, body {
-  height: 100%;
-}
 
-/* ✅修复：手机端给 phone-screen 一个明确 height（不要只用 min-height） */
-@media (max-width: 767px) {
-  #phone-screen {
-    height: 100vh;      /* 关键 */
-    min-height: 100vh;  /* 你原本就有，保留也行 */
-  }
-
-  #app {
-    height: 100%;
-    min-height: 100vh;
-    position: relative; /* 让绝对定位的 page 有参照 */
-  }
-}
         /* 情绪选择 */
         .emotion-selector {
             margin-bottom: 28px;
@@ -432,6 +422,8 @@ html, body {
             cursor: pointer;
             transition: all 0.2s ease;
             box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+            position: relative;
+            overflow: hidden;
         }
 
         .primary-button:disabled {
@@ -519,16 +511,123 @@ html, body {
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
         }
 
         .treasure-illustration svg {
-            width: 180px;
-            height: 180px;
-            stroke: #8b7355;
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            width: 200px;
+            height: 200px;
+            animation: float-chest 3s ease-in-out infinite; /* 宝箱浮动 */
+        }
+
+        /* 宝箱浮动动画 */
+        @keyframes float-chest {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* 上升光点粒子效果 */
+        .particles-rising {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle-rising {
+            position: absolute;
+            opacity: 0;
+            animation: rise 4s ease-in infinite;
+        }
+
+        /* 圆形粒子 */
+        .particle-circle {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+        }
+
+        /* 金色粒子 */
+        .particle-gold {
+            background: #C9A961;
+        }
+
+        /* 深棕色粒子 */
+        .particle-brown {
+            background: #5D4E37;
+        }
+
+        /* 四角星粒子 */
+        .particle-star {
+            width: 6px;
+            height: 6px;
+            background: transparent;
+        }
+
+        .particle-star::before,
+        .particle-star::after {
+            content: '';
+            position: absolute;
+            background: #C9A961;
+        }
+
+        .particle-star::before {
+            width: 6px;
+            height: 2px;
+            top: 2px;
+            left: 0;
+        }
+
+        .particle-star::after {
+            width: 2px;
+            height: 6px;
+            top: 0;
+            left: 2px;
+        }
+
+        /* 符文粒子 */
+        .particle-rune {
+            width: 8px;
+            height: 8px;
+            font-size: 8px;
+            color: #5D4E37;
+            font-family: serif;
+            line-height: 8px;
+            text-align: center;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-200px) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* 动态宝箱 - 盖子动画 */
+        .chest-lid {
+            transform-origin: 48px 120px; /* 左侧铰链位置 */
+            animation: lid-open-close 4s ease-in-out infinite;
+        }
+
+        @keyframes lid-open-close {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(-15deg);
+            }
         }
 
         .treasure-illustration svg .fill-box-body {
@@ -840,7 +939,79 @@ html, body {
             font-size: 18px;
         }
 
-        /* 音量控制 */
+        /* 音频设置项（背景音乐、交互音效） */
+        .audio-setting-item {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(212, 207, 195, 0.5);
+        }
+
+        .audio-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .volume-icon-btn {
+            background: none;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            color: #8b7355;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .volume-icon-btn:hover {
+            color: #C9A961;
+            transform: scale(1.1);
+        }
+
+        .volume-icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        .volume-icon-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* 静音状态 */
+        .volume-icon-btn.muted svg path:nth-child(2),
+        .volume-icon-btn.muted svg path:nth-child(3) {
+            display: none;
+        }
+
+        .volume-slider-container {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .volume-value {
+            font-size: 12px;
+            color: #8b7355;
+            min-width: 38px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        /* 音量控制（旧样式，保留兼容） */
         .volume-control {
             padding: 16px 0;
             border-bottom: 1px solid rgba(212, 207, 195, 0.5);
@@ -858,23 +1029,25 @@ html, body {
 
         .volume-slider {
             width: 100%;
-            height: 6px;
-            border-radius: 3px;
-            background: linear-gradient(to right, #C9A961 0%, #C9A961 30%, rgba(212, 207, 195, 0.3) 30%, rgba(212, 207, 195, 0.3) 100%);
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(212, 207, 195, 0.3);
             outline: none;
             -webkit-appearance: none;
             appearance: none;
+            cursor: pointer;
         }
 
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 18px;
-            height: 18px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: #C9A961;
             cursor: pointer;
-            border: 2px solid #3D2F2F;
+            border: 2px solid #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
             transition: transform 0.2s;
         }
 
@@ -883,12 +1056,13 @@ html, body {
         }
 
         .volume-slider::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: #C9A961;
             cursor: pointer;
-            border: 2px solid #3D2F2F;
+            border: 2px solid #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
             transition: transform 0.2s;
         }
 
@@ -939,7 +1113,7 @@ html, body {
             background: #E8E4D9;
             border: none;
             border-radius: 16px;
-            padding: 28px 24px 24px;
+            padding: 40px 24px 24px;  /* 增加顶部留白从28px到40px */
             z-index: 600;
             animation: scaleIn 0.4s ease;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
@@ -989,17 +1163,237 @@ html, body {
         }
 
         .preview-treasure-icon {
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 18px;
-            background: linear-gradient(135deg, #C9A961 0%, #E8C87C 100%);
-            border: none;
-            border-radius: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 36px;
-            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.25);
+            width: 100px;  /* 从200px缩小到100px */
+            height: 100px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        /* 魔法阵容器 */
+        .magic-circle-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 样式1: 经典六芒星环 */
+        .circle-classic .outer-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid #C9A961;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: rotate 20s linear infinite;
+        }
+
+        .circle-classic .inner-ring {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            left: 7.5%;
+            top: 7.5%;
+            border: 2px solid #C9A961;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: rotate-reverse 15s linear infinite;
+        }
+
+        .circle-classic .dots-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 30s linear infinite;
+        }
+
+        .circle-classic .dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #C9A961;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(201, 169, 97, 0.6);
+        }
+
+        /* 样式2: 符文三环 */
+        .circle-rune .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #C9A961;
+            border-radius: 50%;
+        }
+
+        .circle-rune .ring-1 { 
+            opacity: 0.8;
+            animation: rotate 20s linear infinite;
+        }
+        .circle-rune .ring-2 { 
+            width: 90%;
+            height: 90%;
+            left: 5%;
+            top: 5%;
+            opacity: 0.6;
+            border-style: dashed;
+            animation: rotate-reverse 25s linear infinite;
+        }
+        .circle-rune .ring-3 { 
+            width: 75%;
+            height: 75%;
+            left: 12.5%;
+            top: 12.5%;
+            opacity: 0.4;
+            animation: rotate 18s linear infinite;
+        }
+
+        .circle-rune .rune-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 35s linear infinite;
+        }
+
+        .circle-rune .rune-symbol {
+            position: absolute;
+            font-size: 12px;  /* 从14px缩小到12px */
+            color: #C9A961;
+            font-weight: bold;
+            text-shadow: 0 0 6px rgba(201, 169, 97, 0.6);
+        }
+
+        /* 样式3: 阴阳螺旋环 */
+        .circle-spiral .spiral-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top-color: #C9A961;
+            border-right-color: #C9A961;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: rotate 20s linear infinite;
+        }
+
+        .circle-spiral .spiral-ring-2 {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            left: 7.5%;
+            top: 7.5%;
+            border: 3px solid transparent;
+            border-left-color: #C9A961;
+            border-bottom-color: #C9A961;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: rotate-reverse 15s linear infinite;
+        }
+
+        /* 样式6: 古文封印环 */
+        .circle-ancient .ancient-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px double #C9A961;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: rotate 20s linear infinite;
+        }
+
+        .circle-ancient .inner-ancient {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            left: 10%;
+            top: 10%;
+            border: 2px solid #C9A961;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: rotate-reverse 15s linear infinite;
+        }
+
+        .circle-ancient .ancient-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 40s linear infinite;
+        }
+
+        .circle-ancient .ancient-symbol {
+            position: absolute;
+            font-size: 18px;
+            color: #C9A961;
+            font-family: serif;
+            text-shadow: 0 0 8px rgba(201, 169, 97, 0.6);
+        }
+
+        /* 粒子容器 */
+        .particles-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* 单个粒子 */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #C9A961;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            opacity: 0;
+            box-shadow: 0 0 4px rgba(201, 169, 97, 0.8);
+        }
+
+        /* 粒子发散动画 */
+        @keyframes particle-burst {
+            0% {
+                transform: translate(-50%, -50%) translate(0, 0) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        /* 宝藏SVG图标 */
+        .treasure-svg-icon {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 60px;  /* 从120px缩小到60px */
+            height: 60px;
+            filter: drop-shadow(0 2px 8px rgba(201, 169, 97, 0.4));
+            /* animation: treasure-float 3s ease-in-out infinite; 已移除浮动 */
+        }
+
+        /* 宝藏浮动动画 - 以圆心为基准上下浮动 */
+        @keyframes treasure-float {
+            0%, 100% {
+                transform: translate(-50%, calc(-50% + 4px));  /* 向下4px */
+            }
+            50% {
+                transform: translate(-50%, calc(-50% - 4px));  /* 向上4px */
+            }
+        }
+
+        /* 旋转动画 */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
         }
 
         .preview-treasure-name {
@@ -1036,16 +1430,33 @@ html, body {
         }
 
         .preview-emotion-tag {
-            padding: 5px 12px;
-            background: rgba(61, 47, 47, 0.08);
-            color: #3D2F2F;
+            padding: 6px 14px;
+            color: #FFFFFF;
             border-radius: 12px;
             font-size: 12px;
-            font-weight: 500;
-            display: flex;
+            font-weight: 600;
+            display: inline-flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
+            gap: 6px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         }
+
+        /* 情绪tag颜色（使用emotion-icon的颜色作为背景） */
+        .preview-emotion-tag .emotion-icon {
+            display: none; /* 隐藏小圆点，只用文字 */
+        }
+        
+        /* 根据情绪设置preview-emotion-tag背景色 */
+        .preview-emotion-tag:has(.emotion-icon.舒爽) { background: #E8A95D; }
+        .preview-emotion-tag:has(.emotion-icon.明媚) { background: #F4D06F; color: #3D2F2F; } /* 明媚用深色文字 */
+        .preview-emotion-tag:has(.emotion-icon.灵感涌现) { background: #5B8C8A; }
+        .preview-emotion-tag:has(.emotion-icon.平静) { background: #7B9BA8; }
+        .preview-emotion-tag:has(.emotion-icon.自我安抚) { background: #A0937D; }
+        .preview-emotion-tag:has(.emotion-icon.烦躁) { background: #C77E6B; }
+        .preview-emotion-tag:has(.emotion-icon.焦虑) { background: #9B7FA5; }
+        .preview-emotion-tag:has(.emotion-icon.负重) { background: #6D6458; }
+        .preview-emotion-tag:has(.emotion-icon.愤怒) { background: #A64B3A; }
 
         .preview-treasure-time {
             font-size: 11px;
@@ -1079,6 +1490,8 @@ html, body {
             cursor: pointer;
             transition: all 0.2s ease;
             letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
         }
 
         .preview-btn.cancel {
@@ -1124,7 +1537,7 @@ html, body {
             background: #E8E4D9;
             border: none;
             border-radius: 16px;
-            padding: 28px 24px 24px;
+            padding: 40px 24px 24px;  /* 增加顶部留白从28px到40px */
             z-index: 600;
             animation: scaleIn 0.4s ease;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
@@ -1172,13 +1585,7 @@ html, body {
             width: 100px;
             height: 100px;
             margin: 0 auto 24px;
-            background: #C9A961;
-            border: 3px solid #3D2F2F;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 50px;
+            position: relative;
         }
 
         .treasure-card-name {
@@ -1311,6 +1718,45 @@ html, body {
         @keyframes fadeInOut {
             0%, 100% { opacity: 0; }
             10%, 90% { opacity: 1; }
+        }
+
+        /* ✅修复：让百分比高度在手机上有"参照物" */
+        html, body {
+            height: 100%;
+        }
+
+        /* ✅修复：手机端给 phone-screen 一个明确 height（不要只用 min-height） */
+        @media (max-width: 767px) {
+            #phone-screen {
+                height: 100vh;      /* 关键 */
+                min-height: 100vh;  /* 你原本就有，保留也行 */
+            }
+            #app {
+                height: 100%;
+                min-height: 100vh;
+                position: relative; /* 让绝对定位的 page 有参照 */
+            }
+        }
+
+        /* 火花四射点击效果 */
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 12px;
+            background: linear-gradient(to bottom, #F4D06F, #E8A95D);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes spark-fly {
+            0% {
+                transform: translate(0, 0) rotate(var(--rotation)) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--rotation)) scale(0);
+                opacity: 0;
+            }
         }
     </style>
 </head>
@@ -1455,7 +1901,7 @@ html, body {
                                 <circle cx="140" cy="140" r="6" fill="#5D4E37"/>
                             </svg>
                         </div>
-                        <div class="draw-text">随手抽的。</div>
+                        <div class="draw-text">看看这次会获取什么。</div>
                     </div>
                 </div>
 
@@ -1473,7 +1919,7 @@ html, body {
                                     <path d="M 8 42 Q 8 30 24 30 Q 40 30 40 42" />
                                 </svg>
                             </div>
-                            <div class="profile-name">游客旅人</div>
+                            <div class="profile-name">漫客旅人</div>
                             <div class="profile-id">编号：@guest</div>
                         </div>
 
@@ -1491,27 +1937,66 @@ html, body {
                         </div>
 
                         <div class="settings-section">
-                            <div class="setting-item" onclick="toggleMusic()">
-                                <div class="setting-left">
-                                    <div class="setting-icon">
-                                        <svg viewBox="0 0 24 24" id="musicIcon">
-                                            <path d="M9 18V5l12-2v13" />
-                                            <circle cx="6" cy="18" r="3" />
-                                            <circle cx="18" cy="16" r="3" />
-                                        </svg>
+                            <!-- 背景音乐 -->
+                            <div class="audio-setting-item">
+                                <div class="audio-header">
+                                    <div class="setting-left">
+                                        <div class="setting-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M9 18V5l12-2v13" />
+                                                <circle cx="6" cy="18" r="3" />
+                                                <circle cx="18" cy="16" r="3" />
+                                            </svg>
+                                        </div>
+                                        <div class="setting-label">背景音乐</div>
                                     </div>
-                                    <div class="setting-label" id="musicLabel">背景音乐</div>
+                                    <div class="audio-controls">
+                                        <button class="volume-icon-btn" onclick="toggleMusic()" id="musicIconBtn">
+                                            <svg viewBox="0 0 24 24" id="musicVolumeIcon">
+                                                <!-- 喇叭 -->
+                                                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                                                <!-- 音波 -->
+                                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                            </svg>
+                                        </button>
+                                        <div class="volume-slider-container">
+                                            <input type="range" id="volumeSlider" min="0" max="100" value="30" class="volume-slider" oninput="updateVolume(this.value)">
+                                        </div>
+                                        <span class="volume-value" id="volumeValue">30%</span>
+                                    </div>
                                 </div>
-                                <div class="setting-arrow" id="musicStatus">🔊</div>
                             </div>
                             
-                            <!-- 音量调节条 -->
-                            <div class="volume-control">
-                                <div class="volume-label">
-                                    <span>音量</span>
-                                    <span id="volumeValue">30%</span>
+                            <!-- 交互音效 -->
+                            <div class="audio-setting-item">
+                                <div class="audio-header">
+                                    <div class="setting-left">
+                                        <div class="setting-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                            </svg>
+                                        </div>
+                                        <div class="setting-label">交互音效</div>
+                                    </div>
+                                    <div class="audio-controls">
+                                        <button class="volume-icon-btn" onclick="toggleSFX()" id="sfxIconBtn">
+                                            <svg viewBox="0 0 24 24" id="sfxVolumeIcon">
+                                                <!-- 喇叭 -->
+                                                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                                                <!-- 音波 -->
+                                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                            </svg>
+                                        </button>
+                                        <div class="volume-slider-container">
+                                            <input type="range" id="sfxVolumeSlider" min="0" max="100" value="100" class="volume-slider" oninput="updateSFXVolume(this.value)">
+                                        </div>
+                                        <span class="volume-value" id="sfxVolumeValue">100%</span>
+                                    </div>
                                 </div>
-                                <input type="range" id="volumeSlider" min="0" max="100" value="30" class="volume-slider" oninput="updateVolume(this.value)">
                             </div>
                             
                             <div class="setting-item" onclick="showAbout()">
@@ -1605,6 +2090,8 @@ html, body {
             isMuted: false,
             musicInterval: null,
             masterVolume: 0.3, // 默认音量30%
+            sfxVolume: 1.0, // 交互音效音量，默认100%
+            isFirstPlay: true, // 标记是否是第一次播放
             
             init() {
                 this.context = new (window.AudioContext || window.webkitAudioContext)();
@@ -1662,6 +2149,10 @@ html, body {
                     }
                     
                     const now = this.context.currentTime;
+                    const melody = melodySequence[melodyIndex];
+                    
+                    // 第一个音符淡入500ms（更长，避免轰鸣），其他50ms
+                    const fadeInTime = (melodyIndex === 0) ? 0.5 : 0.05;
                     
                     // 播放和弦（吉他/竖琴伴奏）
                     const chord = chordProgression[chordIndex];
@@ -1672,54 +2163,60 @@ html, body {
                         osc.type = 'sine'; // 竖琴音色
                         osc.frequency.setValueAtTime(freq, now);
                         
-                        // 柔和的琶音效果
-                        gain.gain.setValueAtTime(0, now + i * 0.05);
-                        gain.gain.linearRampToValueAtTime(0.03 * AudioSystem.masterVolume, now + i * 0.05 + 0.1);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.5);
+                        const volume = 0.054 * AudioSystem.masterVolume;
+                        const startTime = now + i * 0.05;
+                        
+                        gain.gain.setValueAtTime(0.001, startTime);
+                        gain.gain.linearRampToValueAtTime(volume, startTime + fadeInTime);
+                        gain.gain.setValueAtTime(volume, now + melody.duration - 0.05);
+                        gain.gain.linearRampToValueAtTime(0.001, now + melody.duration);
                         
                         osc.connect(gain);
                         gain.connect(this.context.destination);
                         
-                        osc.start(now + i * 0.05);
-                        osc.stop(now + 4.0);
+                        osc.start(startTime);
+                        osc.stop(now + melody.duration + 0.1);
                     });
                     
                     // 播放主旋律
-                    const melody = melodySequence[melodyIndex];
                     const melOsc = this.context.createOscillator();
                     const melGain = this.context.createGain();
                     
                     melOsc.type = 'triangle'; // 柔和的旋律音色
                     melOsc.frequency.setValueAtTime(melody.freq, now);
                     
-                    // 温柔的音符包络
-                    melGain.gain.setValueAtTime(0, now);
-                    melGain.gain.linearRampToValueAtTime(0.04 * AudioSystem.masterVolume, now + 0.1);
-                    melGain.gain.exponentialRampToValueAtTime(0.02 * AudioSystem.masterVolume, now + melody.duration * 0.7);
+                    const melVolume = 0.081 * AudioSystem.masterVolume;
+                    
+                    melGain.gain.setValueAtTime(0.001, now);
+                    melGain.gain.linearRampToValueAtTime(melVolume, now + fadeInTime);
+                    melGain.gain.setValueAtTime(melVolume, now + melody.duration - 0.05);
                     melGain.gain.linearRampToValueAtTime(0.001, now + melody.duration);
                     
                     melOsc.connect(melGain);
                     melGain.connect(this.context.destination);
                     
                     melOsc.start(now);
-                    melOsc.stop(now + melody.duration);
+                    melOsc.stop(now + melody.duration + 0.1);
                     
-                    // 低音（贝斯）
+                    // 播放低音（贝斯）
                     const bass = this.context.createOscillator();
                     const bassGain = this.context.createGain();
                     
                     bass.type = 'sine';
                     bass.frequency.setValueAtTime(chord.root * 0.5, now);
                     
-                    bassGain.gain.setValueAtTime(0, now);
-                    bassGain.gain.linearRampToValueAtTime(0.04 * AudioSystem.masterVolume, now + 0.2);
-                    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 3.5);
+                    const bassVolume = 0.0675 * AudioSystem.masterVolume;
+                    
+                    bassGain.gain.setValueAtTime(0.001, now);
+                    bassGain.gain.linearRampToValueAtTime(bassVolume, now + fadeInTime);
+                    bassGain.gain.setValueAtTime(bassVolume, now + melody.duration - 0.05);
+                    bassGain.gain.linearRampToValueAtTime(0.001, now + melody.duration);
                     
                     bass.connect(bassGain);
                     bassGain.connect(this.context.destination);
                     
                     bass.start(now);
-                    bass.stop(now + 4.0);
+                    bass.stop(now + melody.duration + 0.1);
                     
                     melodyIndex = (melodyIndex + 1) % melodySequence.length;
                     
@@ -1732,9 +2229,18 @@ html, body {
                 };
                 
                 this.bgMusic = {
-                    play: () => {
+                    play: async () => {
                         if (!isPlaying) {
                             isPlaying = true;
+                            // 重置音乐索引，从头开始播放
+                            melodyIndex = 0;
+                            chordIndex = 0;
+                            
+                            // 第一次播放时，等待AudioContext完全稳定
+                            if (AudioSystem.isFirstPlay) {
+                                await new Promise(resolve => setTimeout(resolve, 50));
+                            }
+                            
                             playMusic();
                         }
                     },
@@ -1748,8 +2254,20 @@ html, body {
             },
             
             // 播放背景音乐
-            playBGMusic() {
+            async playBGMusic() {
                 if (this.bgMusic && !this.isMuted) {
+                    // 确保AudioContext已恢复（某些浏览器需要用户交互后才能启动）
+                    if (this.context.state === 'suspended') {
+                        await this.context.resume();
+                    }
+                    
+                    // 如果是第一次播放，添加短暂延迟让context完全准备好
+                    if (this.isFirstPlay) {
+                        this.isFirstPlay = false;
+                        // 等待100ms让AudioContext完全初始化
+                        await new Promise(resolve => setTimeout(resolve, 100));
+                    }
+                    
                     this.bgMusic.play();
                 }
             },
@@ -1784,19 +2302,18 @@ html, body {
             
             // 1. 增强黑轴点击音效（通用交互）
             playButtonClick() {
-                if (this.isMuted || !this.context) return;
+                if (this.isMuted || !this.context || this.sfxVolume === 0) return;
                 
                 const freq = 200; // 低沉厚重
                 const duration = 0.18; // 放慢50%
                 const now = this.context.currentTime;
                 
-                // 厚重按下阶段
-                this.createMechanicalNoise(freq, duration * 0.55, 0.42, now);
+                // 厚重按下阶段 - 音量增加100% (0.63 * 2 = 1.26) * sfxVolume
+                this.createMechanicalNoise(freq, duration * 0.55, 1.26 * this.sfxVolume, now);
                 
-                // 厚重触底阶段
-                setTimeout(() => {
-                    this.createMechanicalNoise(freq * 0.9, duration * 0.45, 0.45, this.context.currentTime);
-                }, duration * 550);
+                // 厚重触底阶段 - 音量增加100% (0.675 * 2 = 1.35) * sfxVolume
+                // 使用AudioContext时间调度，立即执行，无延迟
+                this.createMechanicalNoise(freq * 0.9, duration * 0.45, 1.35 * this.sfxVolume, now + duration * 0.55);
             },
             
             // 机械噪音生成器（用于黑轴音效）
@@ -1833,7 +2350,7 @@ html, body {
             
             // 2. 古老宝箱吱呀音效（修改版，仅第一段长音）
             playChestOpen() {
-                if (this.isMuted || !this.context) return;
+                if (this.isMuted || !this.context || this.sfxVolume === 0) return;
                 
                 const now = this.context.currentTime;
                 const startFreq = 150;
@@ -1859,10 +2376,10 @@ html, body {
                 filter.frequency.linearRampToValueAtTime(endFreq, now + duration);
                 filter.Q.value = 2;
                 
-                // 音量包络 - 自然衰减
+                // 音量包络 - 音量增加50% (0.25 * 1.5 = 0.375) * sfxVolume
                 const gain = this.context.createGain();
-                gain.gain.setValueAtTime(0.25, now);
-                gain.gain.linearRampToValueAtTime(0.01, now + duration);
+                gain.gain.setValueAtTime(0.375 * this.sfxVolume, now);
+                gain.gain.linearRampToValueAtTime(0.015 * this.sfxVolume, now + duration);
                 
                 noise.connect(filter);
                 filter.connect(gain);
@@ -1989,14 +2506,553 @@ html, body {
             '愤怒': ['灼热的短剑', '燃烧的符文', '破碎的王印']
         };
 
-        const CROW_COMMENTS = [
-            '收下了。',
-            '乌鸦记住了。',
-            '不是随便什么都会被留下。',
-            '这一件,你当时放得很急。',
-            '你以前留下的。',
-            '这里还很安静。'
-        ];
+        // 乌鸦语言系统 - 根据情绪智能匹配评论
+        const RAVEN_LANGUAGE = {
+            version: "1.0",
+            character: {
+                name: "乌鸦",
+                role: "见证者",
+                personality: ["中立", "克制", "略带傲娇", "不说教", "不评判"],
+                tone: "低声、冷静、诗性、简短"
+            },
+            emotions: {
+                '舒爽': [
+                    "我看到了。是的，这确实不错。",
+                    "看来今天的风，站在你那一边。",
+                    "这种感觉不常来，但你抓住了。",
+                    "嗯……这算得上一枚值得收藏的瞬间。",
+                    "你现在的步伐，很轻。",
+                    "我会与你一起铭记这一刻。",
+                    "这种心情，很适合慢慢走。",
+                    "没什么非要立刻决定的。",
+                    "风很顺，希望一直这样吹下去。"
+                ],
+                '明媚': [
+                    "不张扬，却刚刚好。",
+                    "你现在的心情，像一块被阳光晒暖的石头。",
+                    "我看见你的心在微笑，虽然你没说。",
+                    "这种高兴，不需要解释。",
+                    "留着吧，它会在某个时刻派上用场。",
+                    "今天的世界，看起来不那么拥挤。",
+                    "你站在光里，而不是被它追着跑。"
+                ],
+                '灵感涌现': [
+                    "你的想法，正在逐渐显现。",
+                    "好想法。",
+                    "我听见很多翅膀拍动的声音。",
+                    "有些念头，只适合在这个时刻出现。",
+                    "记下它们，哪怕现在还没形状。"
+                ],
+                '平静': [
+                    "没有什么在拉扯你。",
+                    "你现在，很完整。",
+                    "这种状态，不需要被打扰。",
+                    "安静的时候，很多东西会自己归位。",
+                    "我会轻轻合上这一页。"
+                ],
+                '自我安抚': [
+                    "你正在把自己一点点带回来。",
+                    "我看见你在慢慢收拢自己。",
+                    "这不是退让，这是调整。",
+                    "你没有消失，只是坐下来歇了一会。",
+                    "呼吸比想法更可靠。",
+                    "继续吧，我就在旁边。"
+                ],
+                '烦躁': [
+                    "我懂，这不是大事，但很磨人。",
+                    "这股烦意，没有形状，却到处都是。",
+                    "你现在不需要解决它。",
+                    "有些情绪，只是来敲一下门。",
+                    "别急。",
+                    "记录下来就好，我会替你看着。"
+                ],
+                '焦虑': [
+                    "你正在为还没发生的事消耗自己。",
+                    "你的呼吸，比你的想法慢。",
+                    "现在这一刻，并没有你想的那么危险。",
+                    "我知道，你很想提前准备好一切。",
+                    "放在这里吧，至少现在不用一直抱着它。"
+                ],
+                '负重': [
+                    "你扛得太久了，但你没说。",
+                    "你已经走了很远。",
+                    "有些重量，本来就不是一个人拿的。",
+                    "我注意到你的肩膀，很久没放松过。",
+                    "不是你不够好，是事情太多。",
+                    "把它放进箱子里，哪怕只是一会儿。"
+                ],
+                '愤怒': [
+                    "这是清醒的信号，不是失控。",
+                    "这不是无缘无故的。",
+                    "有东西越界了。",
+                    "你的愤怒，很明确。",
+                    "不必立刻行动，但也别假装没发生。",
+                    "不要忘记，也不要失控。"
+                ]
+            },
+            // 通用评论（当无法匹配情绪时使用）
+            general: [
+                "收下了。",
+                "乌鸦记住了。",
+                "不是随便什么都会被留下。",
+                "这一件，你当时放得很急。",
+                "你以前留下的。",
+                "这里还很安静。"
+            ]
+        };
+
+        // 获取乌鸦评论的函数
+        function getRavenComment(emotion) {
+            // 如果有对应情绪的评论，从中随机选择
+            if (RAVEN_LANGUAGE.emotions[emotion] && RAVEN_LANGUAGE.emotions[emotion].length > 0) {
+                const comments = RAVEN_LANGUAGE.emotions[emotion];
+                return comments[Math.floor(Math.random() * comments.length)];
+            }
+            // 否则使用通用评论
+            return RAVEN_LANGUAGE.general[Math.floor(Math.random() * RAVEN_LANGUAGE.general.length)];
+        }
+
+        // 生成宝藏SVG图案
+        function getTreasureSVG(treasureName) {
+            const color = '#C9A961';
+            const darkColor = '#8B6F47';
+            
+            // 金币类
+            if (treasureName.includes('金币')) {
+                const isCracked = treasureName.includes('裂开');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="35" fill="${color}" stroke="${darkColor}" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="28" fill="none" stroke="${darkColor}" stroke-width="2"/>
+                        <text x="50" y="60" text-anchor="middle" font-size="32" font-weight="bold" fill="${darkColor}">¥</text>
+                        ${isCracked ? '<path d="M 30 30 L 70 70 M 70 30 L 30 70" stroke="#A64B3A" stroke-width="3"/>' : ''}
+                    </svg>
+                `;
+            }
+            
+            // 羽毛类
+            if (treasureName.includes('羽')) {
+                const isTangled = treasureName.includes('打结');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <path d="M 50 15 Q 48 35, 46 55 Q 44 75, 42 90" 
+                              fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+                        ${!isTangled ? `
+                            <path d="M 46 30 Q 30 32, 25 35" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 45 40 Q 28 42, 22 45" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 44 50 Q 26 52, 20 55" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 43 60 Q 24 62, 18 65" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 42 70 Q 22 72, 16 75" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 54 30 Q 70 32, 75 35" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 55 40 Q 72 42, 78 45" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 56 50 Q 74 52, 80 55" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 57 60 Q 76 62, 82 65" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 58 70 Q 78 72, 84 75" fill="none" stroke="${color}" stroke-width="2"/>
+                        ` : `
+                            <path d="M 46 45 Q 65 40, 55 60 Q 45 50, 50 70" fill="none" stroke="${color}" stroke-width="3"/>
+                            <path d="M 54 45 Q 35 40, 45 60 Q 55 50, 50 70" fill="none" stroke="${color}" stroke-width="3"/>
+                        `}
+                    </svg>
+                `;
+            }
+            
+            // 酒杯类
+            if (treasureName.includes('酒杯')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <path d="M 30 20 L 35 60 Q 35 75, 50 75 Q 65 75, 65 60 L 70 20 Z" 
+                              fill="${color}" stroke="${color}" stroke-width="3"/>
+                        <rect x="25" y="15" width="50" height="8" fill="${color}" rx="2"/>
+                        <rect x="45" y="75" width="10" height="15" fill="${color}"/>
+                    </svg>
+                `;
+            }
+            
+            // 空瓶类
+            if (treasureName.includes('空瓶')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <g transform="rotate(-10 50 50)">
+                            <path d="M 42 25 L 42 35 Q 40 40, 40 45 L 40 70 Q 40 75, 45 75 L 55 75 Q 60 75, 60 70 L 60 45 Q 60 40, 58 35 L 58 25 Z" 
+                                  fill="none" stroke="${color}" stroke-width="3"/>
+                            <rect x="44" y="18" width="12" height="7" fill="none" stroke="${color}" stroke-width="3"/>
+                            <ellipse cx="50" cy="18" rx="6" ry="2" fill="none" stroke="${color}" stroke-width="2"/>
+                            <path d="M 46 20 L 48 22 L 46 24 L 48 26" fill="none" stroke="#4A90E2" stroke-width="1.5"/>
+                            <path d="M 54 20 L 52 22 L 54 24 L 52 26" fill="none" stroke="#4A90E2" stroke-width="1.5"/>
+                            <path d="M 43 40 L 45 43 L 43 46 L 45 49 L 43 52" fill="none" stroke="#4A90E2" stroke-width="1.5" opacity="0.8"/>
+                            <path d="M 50 42 L 52 45 L 50 48 L 52 51 L 50 54" fill="none" stroke="#4A90E2" stroke-width="1.5" opacity="0.8"/>
+                            <path d="M 57 40 L 55 43 L 57 46 L 55 49 L 57 52" fill="none" stroke="#4A90E2" stroke-width="1.5" opacity="0.8"/>
+                            <path d="M 46 58 L 48 61 L 46 64" fill="none" stroke="#4A90E2" stroke-width="1.5" opacity="0.6"/>
+                            <path d="M 54 58 L 52 61 L 54 64" fill="none" stroke="#4A90E2" stroke-width="1.5" opacity="0.6"/>
+                        </g>
+                    </svg>
+                `;
+            }
+            
+            // 花环类
+            if (treasureName.includes('花环')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="${color}" stroke-width="4"/>
+                        <circle cx="50" cy="20" r="8" fill="${color}"/>
+                        <circle cx="80" cy="50" r="8" fill="${color}"/>
+                        <circle cx="50" cy="80" r="8" fill="${color}"/>
+                        <circle cx="20" cy="50" r="8" fill="${color}"/>
+                        <circle cx="65" cy="30" r="6" fill="${darkColor}"/>
+                        <circle cx="70" cy="70" r="6" fill="${darkColor}"/>
+                        <circle cx="30" cy="70" r="6" fill="${darkColor}"/>
+                        <circle cx="35" cy="30" r="6" fill="${darkColor}"/>
+                    </svg>
+                `;
+            }
+            
+            // 铃铛类
+            if (treasureName.includes('铃')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <path d="M 50 20 L 35 60 Q 35 70, 50 70 Q 65 70, 65 60 L 50 20 Z" 
+                              fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <circle cx="50" cy="72" r="6" fill="${darkColor}"/>
+                        <line x1="50" y1="10" x2="50" y2="20" stroke="${darkColor}" stroke-width="3"/>
+                        <circle cx="50" cy="10" r="4" fill="${color}"/>
+                    </svg>
+                `;
+            }
+            
+            // 卷轴类
+            if (treasureName.includes('卷轴')) {
+                const isUnfinished = treasureName.includes('未完成');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <path d="M 25 30 Q 20 50, 25 70 L 75 70 Q 80 50, 75 30 Z" 
+                              fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <ellipse cx="25" cy="50" rx="5" ry="22" fill="${darkColor}"/>
+                        <ellipse cx="23" cy="50" rx="3" ry="20" fill="${color}"/>
+                        <ellipse cx="75" cy="50" rx="5" ry="22" fill="${darkColor}"/>
+                        <ellipse cx="77" cy="50" rx="3" ry="20" fill="${color}"/>
+                        <line x1="35" y1="40" x2="65" y2="40" stroke="${darkColor}" stroke-width="2"/>
+                        <line x1="35" y1="50" x2="65" y2="50" stroke="${darkColor}" stroke-width="2"/>
+                        <line x1="35" y1="60" x2="${isUnfinished ? 50 : 65}" y2="60" stroke="${darkColor}" stroke-width="2"/>
+                        ${isUnfinished ? '<text x="60" y="65" font-size="18" font-weight="bold" fill="#A64B3A">?</text>' : ''}
+                    </svg>
+                `;
+            }
+            
+            // 信件类
+            if (treasureName.includes('信件')) {
+                const isUnsealed = treasureName.includes('未封口');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        ${isUnsealed ? `
+                            <rect x="28" y="20" width="44" height="60" fill="#D4C5A9" stroke="${darkColor}" stroke-width="2" rx="3"/>
+                            <line x1="35" y1="20" x2="35" y2="80" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="43" y1="20" x2="43" y2="80" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="50" y1="20" x2="50" y2="80" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="57" y1="20" x2="57" y2="80" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="65" y1="20" x2="65" y2="80" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="38" y1="28" x2="38" y2="60" stroke="${darkColor}" stroke-width="1.5"/>
+                            <line x1="46" y1="28" x2="46" y2="60" stroke="${darkColor}" stroke-width="1.5"/>
+                            <line x1="54" y1="28" x2="54" y2="60" stroke="${darkColor}" stroke-width="1.5"/>
+                            <line x1="62" y1="28" x2="62" y2="45" stroke="${darkColor}" stroke-width="1.5"/>
+                            <text x="62" y="58" font-size="16" font-weight="bold" fill="#A64B3A">…</text>
+                            <path d="M 50 15 Q 45 17, 48 20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                            <path d="M 50 15 Q 55 17, 52 20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                            <circle cx="50" cy="15" r="2" fill="#8B4513"/>
+                        ` : `
+                            <rect x="28" y="25" width="44" height="50" fill="#D4C5A9" stroke="${darkColor}" stroke-width="2" rx="3"/>
+                            <line x1="35" y1="25" x2="35" y2="75" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="43" y1="25" x2="43" y2="75" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="50" y1="25" x2="50" y2="75" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="57" y1="25" x2="57" y2="75" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="65" y1="25" x2="65" y2="75" stroke="${darkColor}" stroke-width="1" opacity="0.2"/>
+                            <line x1="38" y1="33" x2="38" y2="67" stroke="${darkColor}" stroke-width="1.5"/>
+                            <line x1="46" y1="33" x2="46" y2="67" stroke="${darkColor}" stroke-width="1.5"/>
+                            <line x1="54" y1="33" x2="54" y2="67" stroke="${darkColor}" stroke-width="1.5"/>
+                            <line x1="62" y1="33" x2="62" y2="67" stroke="${darkColor}" stroke-width="1.5"/>
+                            <path d="M 35 22 Q 50 18, 65 22" fill="none" stroke="#8B4513" stroke-width="2.5"/>
+                            <path d="M 48 18 L 48 28" fill="none" stroke="#8B4513" stroke-width="2"/>
+                            <path d="M 52 18 L 52 28" fill="none" stroke="#8B4513" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="10" fill="#A64B3A"/>
+                            <circle cx="50" cy="50" r="7" fill="none" stroke="${color}" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">封</text>
+                        `}
+                    </svg>
+                `;
+            }
+            
+            // 符文石类
+            if (treasureName.includes('符文')) {
+                const isBurning = treasureName.includes('燃烧');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <polygon points="50,15 70,40 65,70 35,70 30,40" fill="${color}" stroke="${darkColor}" stroke-width="3"/>
+                        <text x="50" y="55" text-anchor="middle" font-size="28" font-weight="bold" fill="${darkColor}">ᚱ</text>
+                        ${isBurning ? `
+                            <path d="M 45 10 Q 40 5, 42 0" fill="none" stroke="#E74C3C" stroke-width="2"/>
+                            <path d="M 50 8 Q 48 3, 50 -2" fill="none" stroke="#E74C3C" stroke-width="2"/>
+                            <path d="M 55 10 Q 58 5, 56 0" fill="none" stroke="#E74C3C" stroke-width="2"/>
+                        ` : ''}
+                    </svg>
+                `;
+            }
+            
+            // 瓶子类（思绪之瓶、封印中的小瓶）
+            if (treasureName.includes('瓶') && !treasureName.includes('空瓶')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <rect x="35" y="30" width="30" height="5" fill="${darkColor}"/>
+                        <rect x="38" y="22" width="24" height="8" fill="${color}"/>
+                        <path d="M 38 35 Q 35 40, 35 50 L 35 75 Q 35 80, 40 80 L 60 80 Q 65 80, 65 75 L 65 50 Q 65 40, 62 35 Z" 
+                              fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <ellipse cx="50" cy="55" rx="8" ry="12" fill="${darkColor}" opacity="0.3"/>
+                    </svg>
+                `;
+            }
+            
+            // 护符类
+            if (treasureName.includes('护符')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="55" r="25" fill="${color}" stroke="${darkColor}" stroke-width="3"/>
+                        <path d="M 50 30 L 55 45 L 70 45 L 58 54 L 62 68 L 50 60 L 38 68 L 42 54 L 30 45 L 45 45 Z" 
+                              fill="${darkColor}"/>
+                        <path d="M 45 20 Q 45 15, 50 15 Q 55 15, 55 20" fill="none" stroke="${color}" stroke-width="3"/>
+                        <circle cx="50" cy="15" r="4" fill="${color}"/>
+                    </svg>
+                `;
+            }
+            
+            // 蓝宝石类
+            if (treasureName.includes('宝石')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <polygon points="50,20 70,40 60,75 40,75 30,40" fill="#4A90E2" stroke="#2E5C8A" stroke-width="3"/>
+                        <polygon points="50,20 70,40 50,50" fill="#5BA3F5" opacity="0.7"/>
+                        <polygon points="50,20 30,40 50,50" fill="#357ABD" opacity="0.7"/>
+                        <path d="M 30 40 L 50 50 L 40 75" fill="#2E5C8A" opacity="0.5"/>
+                        <path d="M 70 40 L 50 50 L 60 75" fill="#5BA3F5" opacity="0.5"/>
+                    </svg>
+                `;
+            }
+            
+            // 沙漏类
+            if (treasureName.includes('沙漏')) {
+                const isReversed = treasureName.includes('倒流');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <rect x="30" y="15" width="40" height="8" fill="${darkColor}" rx="2"/>
+                        <rect x="30" y="77" width="40" height="8" fill="${darkColor}" rx="2"/>
+                        <path d="M 35 23 L 50 50 L 35 77 M 65 23 L 50 50 L 65 77" 
+                              fill="none" stroke="${color}" stroke-width="3"/>
+                        ${isReversed ? 
+                            `<path d="M 35 25 L 50 45 L 65 25 Z" fill="${color}"/>` :
+                            `<path d="M 35 75 L 50 55 L 65 75 Z" fill="${color}"/>`
+                        }
+                        <circle cx="50" cy="50" r="3" fill="${darkColor}"/>
+                    </svg>
+                `;
+            }
+            
+            // 水晶类
+            if (treasureName.includes('水晶')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <polygon points="50,20 65,40 60,70 40,70 35,40" fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <line x1="50" y1="20" x2="50" y2="70" stroke="${darkColor}" stroke-width="2"/>
+                        <line x1="35" y1="40" x2="65" y2="40" stroke="${darkColor}" stroke-width="2"/>
+                        <line x1="40" y1="70" x2="65" y2="40" stroke="${darkColor}" stroke-width="1" opacity="0.5"/>
+                        <line x1="60" y1="70" x2="35" y2="40" stroke="${darkColor}" stroke-width="1" opacity="0.5"/>
+                        <circle cx="45" cy="35" r="3" fill="white" opacity="0.6"/>
+                    </svg>
+                `;
+            }
+            
+            // 铁戒类
+            if (treasureName.includes('铁戒')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="28" fill="none" stroke="${darkColor}" stroke-width="8"/>
+                        <circle cx="50" cy="50" r="20" fill="none" stroke="${color}" stroke-width="3"/>
+                        <rect x="45" y="15" width="10" height="15" fill="${darkColor}" rx="2"/>
+                        <circle cx="50" cy="22" r="6" fill="${color}"/>
+                    </svg>
+                `;
+            }
+            
+            // 箱子类
+            if (treasureName.includes('箱')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <rect x="25" y="40" width="50" height="35" fill="${color}" stroke="${darkColor}" stroke-width="3"/>
+                        <path d="M 25 40 L 35 30 L 85 30 L 75 40 Z" fill="${darkColor}"/>
+                        <rect x="25" y="40" width="50" height="8" fill="${darkColor}"/>
+                        <rect x="47" y="52" width="6" height="15" fill="${darkColor}" rx="1"/>
+                        <circle cx="50" cy="62" r="3" fill="${color}"/>
+                        <line x1="30" y1="48" x2="70" y2="48" stroke="${color}" stroke-width="2"/>
+                    </svg>
+                `;
+            }
+            
+            // 王冠类
+            if (treasureName.includes('王冠') || treasureName.includes('王印')) {
+                const isBroken = treasureName.includes('破碎') || treasureName.includes('压低');
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        ${isBroken ? 
+                            '<path d="M 25 55 L 30 40 L 50 50 L 70 40 L 75 55 L 65 60 M 55 58 L 45 62 M 40 60 L 30 58" fill="' + color + '" stroke="' + darkColor + '" stroke-width="3"/>' :
+                            '<path d="M 25 55 L 30 40 L 50 50 L 70 40 L 75 55 L 65 65 L 35 65 Z" fill="' + color + '" stroke="' + darkColor + '" stroke-width="3"/>'
+                        }
+                        <circle cx="30" cy="40" r="5" fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="5" fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <circle cx="70" cy="40" r="5" fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        ${isBroken ? '<path d="M 40 45 L 60 65" stroke="#A64B3A" stroke-width="3"/>' : ''}
+                    </svg>
+                `;
+            }
+            
+            // 短剑类
+            if (treasureName.includes('短剑')) {
+                return `
+                    <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                        <rect x="46" y="20" width="8" height="50" fill="${color}" stroke="${darkColor}" stroke-width="2"/>
+                        <polygon points="50,15 45,20 55,20" fill="${darkColor}"/>
+                        <rect x="40" y="68" width="20" height="8" fill="${darkColor}"/>
+                        <rect x="45" y="76" width="10" height="6" fill="${color}"/>
+                        <path d="M 35 40 Q 30 35, 35 30" fill="none" stroke="#E74C3C" stroke-width="2"/>
+                        <path d="M 40 45 Q 35 40, 40 35" fill="none" stroke="#E74C3C" stroke-width="2"/>
+                        <path d="M 65 40 Q 70 35, 65 30" fill="none" stroke="#E74C3C" stroke-width="2"/>
+                    </svg>
+                `;
+            }
+            
+            // 默认宝石图案
+            return `
+                <svg class="treasure-svg-icon" viewBox="0 0 100 100">
+                    <polygon points="50,20 70,40 60,75 40,75 30,40" fill="${color}" stroke="${darkColor}" stroke-width="3"/>
+                    <polygon points="50,20 70,40 50,50" fill="${darkColor}" opacity="0.3"/>
+                    <polygon points="50,20 30,40 50,50" fill="${darkColor}" opacity="0.5"/>
+                </svg>
+            `;
+        }
+
+        // 获取魔法阵类名
+        function getCircleClassName(type) {
+            const names = {
+                1: 'circle-classic',
+                2: 'circle-rune',
+                3: 'circle-spiral',
+                6: 'circle-ancient'
+            };
+            return names[type];
+        }
+
+        // 获取魔法阵HTML
+        function getCircleHTML(type) {
+            switch(type) {
+                case 1: // 经典六芒星
+                    return `
+                        <div class="outer-ring"></div>
+                        <div class="inner-ring"></div>
+                        <div class="dots-container">
+                            <div class="dot" style="top: -4px; left: 50%; transform: translateX(-50%);"></div>
+                            <div class="dot" style="bottom: -4px; left: 50%; transform: translateX(-50%);"></div>
+                            <div class="dot" style="top: 50%; left: -4px; transform: translateY(-50%);"></div>
+                            <div class="dot" style="top: 50%; right: -4px; transform: translateY(-50%);"></div>
+                            <div class="dot" style="top: 15%; right: 15%;"></div>
+                            <div class="dot" style="bottom: 15%; left: 15%;"></div>
+                        </div>
+                    `;
+                case 2: // 符文三环
+                    return `
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                        <div class="rune-container">
+                            <div class="rune-symbol" style="top: -10px; left: 50%; transform: translateX(-50%);">᚛</div>
+                            <div class="rune-symbol" style="bottom: -10px; left: 50%; transform: translateX(-50%);">᚜</div>
+                            <div class="rune-symbol" style="top: 50%; left: -10px; transform: translateY(-50%);">ᚑ</div>
+                            <div class="rune-symbol" style="top: 50%; right: -10px; transform: translateY(-50%);">ᚐ</div>
+                        </div>
+                    `;
+                case 3: // 阴阳螺旋
+                    return `
+                        <div class="spiral-ring"></div>
+                        <div class="spiral-ring spiral-ring-2"></div>
+                    `;
+                case 6: // 古文封印
+                    return `
+                        <div class="ancient-ring"></div>
+                        <div class="inner-ancient"></div>
+                        <div class="ancient-container">
+                            <div class="ancient-symbol" style="top: -15px; left: 50%; transform: translateX(-50%);">卍</div>
+                            <div class="ancient-symbol" style="bottom: -15px; left: 50%; transform: translateX(-50%);">卐</div>
+                            <div class="ancient-symbol" style="top: 50%; left: -15px; transform: translateY(-50%);">☰</div>
+                            <div class="ancient-symbol" style="top: 50%; right: -15px; transform: translateY(-50%);">☷</div>
+                        </div>
+                    `;
+            }
+        }
+
+        // 创建粒子效果
+        function createParticles(containerId) {
+            const container = document.getElementById(`${containerId}-particles`);
+            if (!container) return;
+            
+            container.innerHTML = ''; // 清空已有粒子
+            
+            const particleCount = 12;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const angle = (i / particleCount) * Math.PI * 2;
+                const distance = 60 + Math.random() * 20;
+                
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                
+                const delay = Math.random() * 2;
+                const duration = 2 + Math.random() * 1;
+                
+                particle.style.animation = `particle-burst ${duration}s ease-out ${delay}s infinite`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // 创建火花四射效果
+        function createSparks(event) {
+            const button = event.currentTarget;
+            const rect = button.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            
+            const sparkCount = 20;
+            for (let i = 0; i < sparkCount; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 40 + Math.random() * 60;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.setProperty('--tx', tx + 'px');
+                spark.style.setProperty('--ty', ty + 'px');
+                spark.style.setProperty('--rotation', Math.random() * 360 + 'deg');
+                spark.style.animation = `spark-fly ${0.4 + Math.random() * 0.2}s ease-out`;
+                
+                button.appendChild(spark);
+                
+                setTimeout(() => spark.remove(), 600);
+            }
+        }
 
         // 全局状态
         let selectedEmotion = '';
@@ -2012,7 +3068,7 @@ html, body {
             
             document.getElementById('contentInput').addEventListener('input', updateGenerateButton);
             
-            // 自动初始化并播放音频
+            // 自动初始化
             AudioSystem.init();
             // 使用短延迟确保页面加载完成
             setTimeout(() => {
@@ -2096,7 +3152,7 @@ html, body {
 
             const treasureNames = TREASURE_MAP[selectedEmotion];
             const treasureName = treasureNames[Math.floor(Math.random() * treasureNames.length)];
-            const comment = CROW_COMMENTS[Math.floor(Math.random() * CROW_COMMENTS.length)];
+            const comment = getRavenComment(selectedEmotion); // 使用智能匹配系统
             
             const treasure = {
                 id: Date.now(),
@@ -2120,10 +3176,20 @@ html, body {
 
         // 显示宝藏预览
         function showTreasurePreview(treasure) {
+            // 随机选择魔法阵类型（1,2,3,6）
+            const circleTypes = [1, 2, 3, 6];
+            const circleType = circleTypes[Math.floor(Math.random() * circleTypes.length)];
+            
             const modal = document.getElementById('treasurePreviewModal');
             modal.innerHTML = `
                 <button class="modal-close" onclick="closeTreasurePreview()">×</button>
-                <div class="preview-treasure-icon">💎</div>
+                <div class="preview-treasure-icon">
+                    <div class="magic-circle-container ${getCircleClassName(circleType)}">
+                        ${getCircleHTML(circleType)}
+                        <div class="particles-container" id="preview-particles"></div>
+                        ${getTreasureSVG(treasure.name)}
+                    </div>
+                </div>
                 <div class="preview-treasure-name">${treasure.name}</div>
                 <div class="preview-treasure-content">${treasure.content}</div>
                 <div class="preview-treasure-meta">
@@ -2141,6 +3207,17 @@ html, body {
             `;
             
             window.pendingTreasure = treasure;
+            
+            // 创建粒子效果
+            setTimeout(() => createParticles('preview'), 0);
+            
+            // 为扔进宝箱按钮添加火花效果
+            setTimeout(() => {
+                const saveBtn = modal.querySelector('.preview-btn.save');
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', createSparks);
+                }
+            }, 0);
             
             const overlay = document.getElementById('overlay');
             overlay.classList.add('active');
@@ -2195,57 +3272,122 @@ html, body {
             
             const illustration = `
                 <div class="treasure-illustration">
-                    <svg viewBox="0 0 200 200">
-                        <!-- 宝箱底座（箱体） -->
-                        <rect class="fill-box-body" x="50" y="110" width="100" height="50" rx="3" />
-                        
-                        <!-- 圆顶盖（盖子） -->
-                        <path class="fill-box-lid" d="M 45 110 Q 45 68 100 63 Q 155 68 155 110 Z" />
-                        
-                        <!-- 盖子顶部魔法阵背景 -->
-                        <circle class="fill-magic-circle" cx="100" cy="75" r="10" stroke-width="0" />
-                        
-                        <!-- 盖子顶部魔法阵 - 三层同心圆 -->
-                        <circle cx="100" cy="75" r="10" stroke="#8b7355" stroke-width="2" fill="none" />
-                        <circle cx="100" cy="75" r="6" stroke="#8b7355" stroke-width="1.5" fill="none" />
-                        <circle cx="100" cy="75" r="3" stroke="#8b7355" stroke-width="1.2" fill="none" />
-                        
-                        <!-- 法阵内对称小圆 - 六个方位 -->
-                        <circle cx="100" cy="67" r="1.5" fill="#8b7355" />
-                        <circle cx="105.2" cy="71" r="1.5" fill="#8b7355" />
-                        <circle cx="105.2" cy="79" r="1.5" fill="#8b7355" />
-                        <circle cx="100" cy="83" r="1.5" fill="#8b7355" />
-                        <circle cx="94.8" cy="79" r="1.5" fill="#8b7355" />
-                        <circle cx="94.8" cy="71" r="1.5" fill="#8b7355" />
-                        
-                        <!-- 简化藤蔓 - 左侧 -->
-                        <path d="M 72 95 Q 65 90 62 85" stroke="#8b7355" stroke-width="1.5" fill="none" />
-                        <circle cx="62" cy="85" r="2" stroke="#8b7355" stroke-width="1.2" fill="#C9A961" />
-                        
-                        <!-- 简化藤蔓 - 右侧 -->
-                        <path d="M 128 95 Q 135 90 138 85" stroke="#8b7355" stroke-width="1.5" fill="none" />
-                        <circle cx="138" cy="85" r="2" stroke="#8b7355" stroke-width="1.2" fill="#C9A961" />
-                        
-                        <!-- 箱体分割线 - 仅水平线 -->
-                        <line x1="50" y1="125" x2="150" y2="125" stroke="#8b7355" stroke-width="2" />
-                        <line x1="50" y1="145" x2="150" y2="145" stroke="#8b7355" stroke-width="2" />
-                        
-                        <!-- 四角简化装饰 -->
-                        <path d="M 60 118 Q 58 122 60 126" stroke="#8b7355" stroke-width="1.2" fill="none" />
-                        <circle cx="60" cy="122" r="1.5" stroke="#8b7355" stroke-width="1.2" fill="#C9A961" />
-                        
-                        <path d="M 140 118 Q 142 122 140 126" stroke="#8b7355" stroke-width="1.2" fill="none" />
-                        <circle cx="140" cy="122" r="1.5" stroke="#8b7355" stroke-width="1.2" fill="#C9A961" />
-                        
-                        <path d="M 60 148 Q 58 152 60 156" stroke="#8b7355" stroke-width="1.2" fill="none" />
-                        <circle cx="60" cy="152" r="1.5" stroke="#8b7355" stroke-width="1.2" fill="#C9A961" />
-                        
-                        <path d="M 140 148 Q 142 152 140 156" stroke="#8b7355" stroke-width="1.2" fill="none" />
-                        <circle cx="140" cy="152" r="1.5" stroke="#8b7355" stroke-width="1.2" fill="#C9A961" />
-                        
-                        <!-- 锁扣 -->
-                        <rect class="fill-lock" x="93" y="132" width="14" height="18" rx="3" />
-                        <circle cx="100" cy="141" r="4" stroke="#8b7355" stroke-width="2" fill="rgba(61, 47, 47, 0.2)" />
+                    <!-- 上升光点粒子 -->
+                    <div class="particles-rising" id="treasureParticles"></div>
+                    
+                    <!-- 宝箱SVG -->
+                    <svg viewBox="0 0 240 240">
+                        <!-- 宝箱主体（不动） -->
+                        <g id="chest-body">
+                            <!-- 箱体 -->
+                            <rect x="48" y="120" width="144" height="80" rx="3" 
+                                  fill="none" stroke="#5D4E37" stroke-width="3"/>
+                            
+                            <!-- 木板条纹（垂直线条） -->
+                            <line x1="66" y1="120" x2="66" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            <line x1="84" y1="120" x2="84" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            <line x1="102" y1="120" x2="102" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            <line x1="120" y1="120" x2="120" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            <line x1="138" y1="120" x2="138" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            <line x1="156" y1="120" x2="156" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            <line x1="174" y1="120" x2="174" y2="200" stroke="#8b7355" stroke-width="2"/>
+                            
+                            <!-- 金属箍（上） -->
+                            <rect x="43" y="128" width="156" height="10" rx="2" 
+                                  fill="none" stroke="#C9A961" stroke-width="3"/>
+                            <!-- 铆钉 -->
+                            <circle cx="53" cy="133" r="3" fill="#C9A961"/>
+                            <circle cx="75" cy="133" r="3" fill="#C9A961"/>
+                            <circle cx="97" cy="133" r="3" fill="#C9A961"/>
+                            <circle cx="120" cy="133" r="3" fill="#C9A961"/>
+                            <circle cx="143" cy="133" r="3" fill="#C9A961"/>
+                            <circle cx="165" cy="133" r="3" fill="#C9A961"/>
+                            <circle cx="187" cy="133" r="3" fill="#C9A961"/>
+                            
+                            <!-- 金属箍（中） -->
+                            <rect x="43" y="155" width="156" height="10" rx="2" 
+                                  fill="none" stroke="#C9A961" stroke-width="3"/>
+                            <!-- 铆钉 -->
+                            <circle cx="53" cy="160" r="3" fill="#C9A961"/>
+                            <circle cx="75" cy="160" r="3" fill="#C9A961"/>
+                            <circle cx="97" cy="160" r="3" fill="#C9A961"/>
+                            <circle cx="120" cy="160" r="3" fill="#C9A961"/>
+                            <circle cx="143" cy="160" r="3" fill="#C9A961"/>
+                            <circle cx="165" cy="160" r="3" fill="#C9A961"/>
+                            <circle cx="187" cy="160" r="3" fill="#C9A961"/>
+                            
+                            <!-- 金属箍（下） -->
+                            <rect x="43" y="182" width="156" height="10" rx="2" 
+                                  fill="none" stroke="#C9A961" stroke-width="3"/>
+                            <!-- 铆钉 -->
+                            <circle cx="53" cy="187" r="3" fill="#C9A961"/>
+                            <circle cx="75" cy="187" r="3" fill="#C9A961"/>
+                            <circle cx="97" cy="187" r="3" fill="#C9A961"/>
+                            <circle cx="120" cy="187" r="3" fill="#C9A961"/>
+                            <circle cx="143" cy="187" r="3" fill="#C9A961"/>
+                            <circle cx="165" cy="187" r="3" fill="#C9A961"/>
+                            <circle cx="187" cy="187" r="3" fill="#C9A961"/>
+                            
+                            <!-- 锁扣 -->
+                            <ellipse cx="120" cy="150" rx="12" ry="15" 
+                                     fill="none" stroke="#C9A961" stroke-width="3"/>
+                            <rect x="118" y="150" width="4" height="18" rx="1" 
+                                  fill="none" stroke="#C9A961" stroke-width="2"/>
+                            <circle cx="120" cy="155" r="4" fill="#C9A961"/>
+                        </g>
+
+                        <!-- 盖子（动画） -->
+                        <g class="chest-lid">
+                            <!-- 圆弧顶盖 -->
+                            <path d="M 48 120 Q 48 65 120 60 Q 192 65 192 120" 
+                                  fill="none" stroke="#5D4E37" stroke-width="3"/>
+                            <!-- 浅棕色内层弧线 -->
+                            <path d="M 50 120 L 50 123 Q 50 70 120 65 Q 190 70 190 123 L 190 120" 
+                                  fill="none" stroke="#5D4E37" stroke-width="2"/>
+                            
+                            <!-- 盖子底部封口线 -->
+                            <line x1="48" y1="120" x2="192" y2="120" stroke="#5D4E37" stroke-width="3"/>
+                            
+                            <!-- 顶盖木板条纹 -->
+                            <path d="M 66 122 Q 66 73 120 68" fill="none" stroke="#8b7355" stroke-width="2"/>
+                            <path d="M 84 123 Q 84 71 120 66" fill="none" stroke="#8b7355" stroke-width="2"/>
+                            <path d="M 102 124 Q 102 70 120 65" fill="none" stroke="#8b7355" stroke-width="2"/>
+                            <path d="M 138 124 Q 138 70 120 65" fill="none" stroke="#8b7355" stroke-width="2"/>
+                            <path d="M 156 123 Q 156 71 120 66" fill="none" stroke="#8b7355" stroke-width="2"/>
+                            <path d="M 174 122 Q 174 73 120 68" fill="none" stroke="#8b7355" stroke-width="2"/>
+                            
+                            <!-- 金属边框（顶盖） -->
+                            <path d="M 48 120 Q 48 63 120 58 Q 192 63 192 120" 
+                                  fill="none" stroke="#C9A961" stroke-width="3"/>
+                            
+                            <!-- 宝石装饰带 -->
+                            <rect x="54" y="105" width="132" height="12" rx="2" 
+                                  fill="none" stroke="#C9A961" stroke-width="2"/>
+                            <!-- 宝石 -->
+                            <circle cx="70" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            <circle cx="87" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            <circle cx="104" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            <circle cx="120" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            <circle cx="136" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            <circle cx="153" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            <circle cx="170" cy="111" r="3" fill="none" stroke="#8b7355" stroke-width="1.5"/>
+                            
+                            <!-- 顶部金属箍 -->
+                            <path d="M 48 90 Q 48 63 120 58 Q 192 63 192 90" 
+                                  fill="none" stroke="#C9A961" stroke-width="3"/>
+                            <!-- 铆钉 -->
+                            <circle cx="55" cy="90" r="3" fill="#C9A961"/>
+                            <circle cx="77" cy="87" r="3" fill="#C9A961"/>
+                            <circle cx="99" cy="85" r="3" fill="#C9A961"/>
+                            <circle cx="120" cy="84" r="3" fill="#C9A961"/>
+                            <circle cx="141" cy="85" r="3" fill="#C9A961"/>
+                            <circle cx="163" cy="87" r="3" fill="#C9A961"/>
+                            <circle cx="185" cy="90" r="3" fill="#C9A961"/>
+                            
+                            <!-- 顶部装饰 -->
+                            <path d="M 115 72 L 120 64 L 125 72" fill="none" stroke="#C9A961" stroke-width="2"/>
+                            <circle cx="120" cy="76" r="3" fill="none" stroke="#C9A961" stroke-width="1.5"/>
+                        </g>
                     </svg>
                 </div>
             `;
@@ -2264,9 +3406,163 @@ html, body {
                     <div class="treasure-box-frame">
                         ${illustration}
                     </div>
-                    <button class="primary-button" onclick="drawTreasure()">随机抽取宝藏</button>
+                    <button class="primary-button" id="drawBtn" onclick="drawTreasure()">随机抽取宝藏</button>
                     <div class="treasure-count">宝藏总数：${treasures.length}</div>
                 `;
+            }
+            
+            // 生成粒子效果
+            setTimeout(() => {
+                initTreasureParticles();
+            }, 100);
+        }
+
+        // 生成宝箱上升光点粒子
+        function initTreasureParticles() {
+            const container = document.getElementById('treasureParticles');
+            if (!container) return;
+            
+            // 清空现有粒子
+            container.innerHTML = '';
+            
+            // 左侧粒子（较少）- 总共15个
+            // 圆形粒子 - 金色 (7个) - 左侧
+            for (let i = 0; i < 7; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-circle particle-gold';
+                particle.style.left = `${10 + Math.random() * 25}%`; // 10%-35%
+                particle.style.bottom = `${25 + Math.random() * 15}%`; // 25%-40%
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 圆形粒子 - 深棕色 (4个) - 左侧
+            for (let i = 0; i < 4; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-circle particle-brown';
+                particle.style.left = `${10 + Math.random() * 25}%`; // 10%-35%
+                particle.style.bottom = `${25 + Math.random() * 15}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3.5 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 四角星粒子 (2个) - 左侧
+            for (let i = 0; i < 2; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-star';
+                particle.style.left = `${12 + Math.random() * 20}%`; // 12%-32%
+                particle.style.bottom = `${28 + Math.random() * 12}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 2.5}s`;
+                container.appendChild(particle);
+            }
+            
+            // 符文粒子 (2个) - 左侧
+            const runesLeft = ['ᚱ', 'ᚹ'];
+            for (let i = 0; i < 2; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-rune';
+                particle.style.left = `${15 + Math.random() * 18}%`; // 15%-33%
+                particle.style.bottom = `${26 + Math.random() * 14}%`;
+                particle.textContent = runesLeft[i];
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${4 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 箱盖底部中间粒子 - 总共10个（新增）
+            // 圆形粒子 - 金色 (4个) - 中间顶部
+            for (let i = 0; i < 4; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-circle particle-gold';
+                particle.style.left = `${43 + Math.random() * 14}%`; // 43%-57%（中间位置）
+                particle.style.bottom = `${45 + Math.random() * 10}%`; // 45%-55%（箱盖底部）
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 圆形粒子 - 深棕色 (3个) - 中间顶部
+            for (let i = 0; i < 3; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-circle particle-brown';
+                particle.style.left = `${43 + Math.random() * 14}%`;
+                particle.style.bottom = `${45 + Math.random() * 10}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3.5 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 四角星粒子 (2个) - 中间顶部
+            for (let i = 0; i < 2; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-star';
+                particle.style.left = `${45 + Math.random() * 10}%`;
+                particle.style.bottom = `${47 + Math.random() * 8}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 2.5}s`;
+                container.appendChild(particle);
+            }
+            
+            // 符文粒子 (1个) - 中间顶部
+            const particle = document.createElement('div');
+            particle.className = 'particle-rising particle-rune';
+            particle.style.left = `${47 + Math.random() * 6}%`;
+            particle.style.bottom = `${48 + Math.random() * 7}%`;
+            particle.textContent = 'ᛏ';
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particle.style.animationDuration = `${4 + Math.random() * 2}s`;
+            container.appendChild(particle);
+            
+            // 右侧粒子（较多，从箱盖散出）- 总共33个
+            // 圆形粒子 - 金色 (15个) - 右侧，密集
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-circle particle-gold';
+                // 集中在右侧箱盖位置：65%-90%
+                particle.style.left = `${65 + Math.random() * 25}%`;
+                // 从箱盖高度开始：30%-45%
+                particle.style.bottom = `${30 + Math.random() * 15}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 圆形粒子 - 深棕色 (10个) - 右侧
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-circle particle-brown';
+                particle.style.left = `${65 + Math.random() * 25}%`;
+                particle.style.bottom = `${30 + Math.random() * 15}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3.5 + Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+            
+            // 四角星粒子 (8个) - 右侧，从箱盖散出
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-star';
+                particle.style.left = `${68 + Math.random() * 22}%`;
+                particle.style.bottom = `${32 + Math.random() * 13}%`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${3 + Math.random() * 2.5}s`;
+                container.appendChild(particle);
+            }
+            
+            // 符文粒子 (6个) - 右侧
+            const runesRight = ['ᛖ', 'ᚾ', 'ᛏ', 'ᚱ', 'ᛖ', 'ᚨ'];
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-rising particle-rune';
+                particle.style.left = `${67 + Math.random() * 20}%`;
+                particle.style.bottom = `${31 + Math.random() * 14}%`;
+                particle.textContent = runesRight[i];
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${4 + Math.random() * 2}s`;
+                container.appendChild(particle);
             }
         }
 
@@ -2295,10 +3591,20 @@ html, body {
 
         // 显示宝藏卡
         function showTreasureCard(treasure) {
+            // 随机选择魔法阵类型（1,2,3,6）
+            const circleTypes = [1, 2, 3, 6];
+            const circleType = circleTypes[Math.floor(Math.random() * circleTypes.length)];
+            
             const modal = document.getElementById('treasureCardModal');
             modal.innerHTML = `
                 <button class="modal-close-btn" onclick="closeModal()">×</button>
-                <div class="treasure-card-icon">💎</div>
+                <div class="treasure-card-icon">
+                    <div class="magic-circle-container ${getCircleClassName(circleType)}">
+                        ${getCircleHTML(circleType)}
+                        <div class="particles-container" id="card-particles"></div>
+                        ${getTreasureSVG(treasure.name)}
+                    </div>
+                </div>
                 <div class="treasure-card-name">${treasure.name}</div>
                 <div class="treasure-card-content">${treasure.content}</div>
                 <div class="preview-treasure-meta">
@@ -2311,6 +3617,9 @@ html, body {
                 <div class="preview-crow-comment">"${treasure.comment}"</div>
                 <button class="delete-btn" onclick="confirmDelete(${treasure.id})">从宝箱移除</button>
             `;
+            
+            // 创建粒子效果
+            setTimeout(() => createParticles('card'), 0);
             
             document.getElementById('overlay').classList.add('active');
             modal.classList.add('active');
@@ -2386,19 +3695,62 @@ html, body {
         function toggleMusic() {
             AudioSystem.playButtonClick();
             const isMuted = AudioSystem.toggleMute();
-            const status = document.getElementById('musicStatus');
-            status.textContent = isMuted ? '🔇' : '🔊';
-            showToast(isMuted ? '音乐已关闭' : '音乐已开启');
+            const iconBtn = document.getElementById('musicIconBtn');
+            
+            if (isMuted) {
+                iconBtn.classList.add('muted');
+                showToast('音乐已关闭');
+            } else {
+                iconBtn.classList.remove('muted');
+                showToast('音乐已开启');
+            }
+        }
+
+        // 切换交互音效
+        let sfxMuted = false;
+        function toggleSFX() {
+            AudioSystem.playButtonClick();
+            sfxMuted = !sfxMuted;
+            const iconBtn = document.getElementById('sfxIconBtn');
+            
+            if (sfxMuted) {
+                iconBtn.classList.add('muted');
+                AudioSystem.sfxVolume = 0;
+                showToast('音效已关闭');
+            } else {
+                iconBtn.classList.remove('muted');
+                const slider = document.getElementById('sfxVolumeSlider');
+                AudioSystem.sfxVolume = slider.value / 100;
+                showToast('音效已开启');
+            }
         }
 
         // 更新音量
         function updateVolume(value) {
             const volume = value / 100;
             AudioSystem.setVolume(volume);
+            document.getElementById('volumeValue').textContent = value + '%';
             
-            // 更新滑块背景渐变
-            const slider = document.getElementById('volumeSlider');
-            slider.style.background = `linear-gradient(to right, #C9A961 0%, #C9A961 ${value}%, rgba(212, 207, 195, 0.3) ${value}%, rgba(212, 207, 195, 0.3) 100%)`;
+            // 自动取消静音
+            if (value > 0) {
+                const iconBtn = document.getElementById('musicIconBtn');
+                iconBtn.classList.remove('muted');
+            }
+        }
+
+        // 更新交互音效音量
+        function updateSFXVolume(value) {
+            if (!sfxMuted) {
+                AudioSystem.sfxVolume = value / 100;
+            }
+            document.getElementById('sfxVolumeValue').textContent = value + '%';
+            
+            // 自动取消静音
+            if (value > 0) {
+                const iconBtn = document.getElementById('sfxIconBtn');
+                iconBtn.classList.remove('muted');
+                sfxMuted = false;
+            }
         }
 
         // 显示关于
@@ -2494,6 +3846,15 @@ html, body {
         }
 
         document.getElementById('generateBtn').addEventListener('click', generateTreasure);
+        
+        // 为生成按钮添加火花效果
+        document.getElementById('generateBtn').addEventListener('click', createSparks);
+        
+        // 为抽取按钮添加火花效果（使用安全检查）
+        const drawBtn = document.getElementById('drawBtn');
+        if (drawBtn) {
+            drawBtn.addEventListener('click', createSparks);
+        }
 
         init();
     </script>
